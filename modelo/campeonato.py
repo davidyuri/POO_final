@@ -183,6 +183,6 @@ class Campeonato:
 
     def __str__(self) -> str:
         return (
-            f"{self._nome} - {len(self._equipes)} equipes, "
+            f"{self._nome} ({self._regra.modalidade}) - {len(self._equipes)} equipes, "
             f"{len(self._partidas)} partidas"
         )
