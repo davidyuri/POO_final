@@ -19,3 +19,15 @@ class PlacarInvalidoError(CampeonatoError):
 
 class TabelaJaGeradaError(CampeonatoError):
     """Lançada ao tentar modificar equipes após gerar a tabela."""
+
+class DadoInvalidoError(CampeonatoError):
+    """Dado de entrada inválido (nome vazio, sigla inválida, datas)."""
+
+class EquipeNaoInscritaError(CampeonatoError):
+    """Lançada ao remover uma equipe que não está no campeonato"""
+
+class PartidaInvalidaError(CampeonatoError):
+    """Lançada para partida inválida ou de outro campeonato."""
+
+class EquipeEmUsoError(CampeonatoError):
+    """Lançada ao excluir uma equipe inscrita em algum campeonato."""
