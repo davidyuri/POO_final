@@ -23,14 +23,19 @@ class RegraPontuacao(ABC):
     def pontos(self, placar_a: int, placar_b: int) -> tuple[int, int]:
         """Retorna os pontos conquistados pelas equipes A e B."""
 
-    @abstractmethod
     def calcular_saldo(
         self,
         placar_a: int,
         placar_b: int,
     ) -> tuple[int, int]:
-        """Retorna o saldo gerado para as equipes A e B."""
+        """Retorna o saldo gerado para as equipes A e B(diferença entre os placares).
+        
+        Método concreto: a diferença é igual em todas as modalidades, onde a validação é delegada à subclasse, que varia por modalidade."""
 
+        self.validar_placar(placar_a, placar_b)
+        saldo_a = placar_a - placar_b
+        return saldo_a, -saldo_a
+    
     @staticmethod
     def _validar_valores_basicos(
         placar_a: int,
@@ -72,15 +77,6 @@ class PontuacaoFutebol(RegraPontuacao):
 
         return 1, 1
 
-    def calcular_saldo(
-        self,
-        placar_a: int,
-        placar_b: int,
-    ) -> tuple[int, int]:
-        self.validar_placar(placar_a, placar_b)
-        saldo_a = placar_a - placar_b
-        return saldo_a, -saldo_a
-
 
 class PontuacaoVolei(RegraPontuacao):
     """Pontuação do vôlei conforme o placar em sets."""
@@ -116,12 +112,3 @@ class PontuacaoVolei(RegraPontuacao):
             return pontos_vencedor, pontos_perdedor
 
         return pontos_perdedor, pontos_vencedor
-
-    def calcular_saldo(
-        self,
-        placar_a: int,
-        placar_b: int,
-    ) -> tuple[int, int]:
-        self.validar_placar(placar_a, placar_b)
-        saldo_a = placar_a - placar_b
-        return saldo_a, -saldo_a
