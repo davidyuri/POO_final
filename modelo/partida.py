@@ -4,6 +4,7 @@ from datetime import datetime
 
 from modelo.equipe import Equipe
 from modelo.regras_pontuacao import RegraPontuacao
+from excecoes import PartidaInvalidaError
 
 
 class Partida:
@@ -16,7 +17,7 @@ class Partida:
         data_hora: datetime | None = None,
     ) -> None:
         if mandante == visitante:
-            raise ValueError("Uma equipe não pode jogar contra si mesma.")
+            raise PartidaInvalidaError("Uma equipe não pode jogar contra si mesma.")
 
         self._mandante = mandante
         self._visitante = visitante
