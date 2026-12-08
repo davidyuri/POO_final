@@ -1,12 +1,12 @@
 """Cálculo da classificação de um campeonato."""
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 from modelo.equipe import Equipe
 
 if TYPE_CHECKING:
     from modelo.campeonato import Campeonato
-
-from __future__ import annotations
 
 from dataclasses import dataclass
 
