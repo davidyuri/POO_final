@@ -1,7 +1,7 @@
 """Entidade que representa uma equipe."""
 
 from __future__ import annotations
-
+from excecoes import DadoInvalidoError
 
 class Equipe:
     """Representa uma equipe participante de campeonatos."""
@@ -35,16 +35,16 @@ class Equipe:
         cidade = cidade.strip()
 
         if not nome:
-            raise ValueError("O nome da equipe não pode ficar vazio.")
+            raise DadoInvalidoError("O nome da equipe não pode ficar vazio.")
 
         if not 2 <= len(sigla) <= 5:
-            raise ValueError("A sigla deve possuir entre 2 e 5 caracteres.")
+            raise DadoInvalidoError("A sigla deve possuir entre 2 e 5 caracteres.")
 
         if not sigla.isalnum():
-            raise ValueError("A sigla deve conter apenas letras e números.")
+            raise DadoInvalidoError("A sigla deve conter apenas letras e números.")
 
         if not cidade:
-            raise ValueError("A cidade da equipe não pode ficar vazia.")
+            raise DadoInvalidoError("A cidade da equipe não pode ficar vazia.")
 
         self._nome = nome
         self._sigla = sigla
