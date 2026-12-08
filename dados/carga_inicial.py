@@ -23,7 +23,7 @@ def _criar_copa_de_futebol(liga: liga, equipes: list) -> None:
     copa = liga.criar_campeonato("Copa Municipal", "Futebol")
 
     for equipe in equipes:
-        copa.inscrever_equipe(equipes)
+        copa.inscrever_equipe(equipe)
 
     #4 equipes -> 6 partidas
     datas = [PRIMEIRO_JOGO + timedelta(hours=2 * i) for i in range (6)]
