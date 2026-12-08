@@ -1,10 +1,22 @@
-"""Entidade que representa uma partida."""
+"""Entidades que representam uma partida e o seu placar."""
 
+from dataclasses import dataclass
 from datetime import datetime
 
 from modelo.equipe import Equipe
+from modelo.excecoes import DadoInvalidoError, PartidaInvalidaError
 from modelo.regras_pontuacao import RegraPontuacao
-from excecoes import PartidaInvalidaError
+
+
+@dataclass(frozen=True)
+class Placar:
+    """Objeto de valor imutável com o resultado de uma partida."""
+
+    mandante: int
+    visitante: int
+
+    def __str__(self) -> str:
+        return f"{self.mandante} x {self.visitante}"
 
 
 class Partida:
@@ -17,14 +29,15 @@ class Partida:
         data_hora: datetime | None = None,
     ) -> None:
         if mandante == visitante:
-            raise PartidaInvalidaError("Uma equipe não pode jogar contra si mesma.")
+            raise PartidaInvalidaError(
+                "Uma equipe não pode jogar contra si mesma."
+            )
 
         self._mandante = mandante
         self._visitante = visitante
-        self._data_hora = data_hora
-        self._placar_mandante: int | None = None
-        self._placar_visitante: int | None = None
-        self._realizada = False
+        self._data_hora: datetime | None = None
+        self._placar: Placar | None = None
+        self.data_hora = data_hora  # passa pela validação do setter
 
     @property
     def mandante(self) -> Equipe:
@@ -40,19 +53,16 @@ class Partida:
 
     @data_hora.setter
     def data_hora(self, valor: datetime | None) -> None:
+        if valor is not None and not isinstance(valor, datetime):
+            raise DadoInvalidoError("A data e hora informadas são inválidas.")
         self._data_hora = valor
 
     @property
-    def placar_mandante(self) -> int | None:
-        return self._placar_mandante
+    def placar(self) -> Placar | None:
+        return self._placar
 
-    @property
-    def placar_visitante(self) -> int | None:
-        return self._placar_visitante
-
-    @property
-    def realizada(self) -> bool:
-        return self._realizada
+    def esta_realizada(self) -> bool:
+        return self._placar is not None
 
     def registrar_placar(
         self,
@@ -61,9 +71,7 @@ class Partida:
         regra: RegraPontuacao,
     ) -> None:
         regra.validar_placar(placar_mandante, placar_visitante)
-        self._placar_mandante = placar_mandante
-        self._placar_visitante = placar_visitante
-        self._realizada = True
+        self._placar = Placar(placar_mandante, placar_visitante)
 
     def corrigir_placar(
         self,
@@ -71,14 +79,11 @@ class Partida:
         placar_visitante: int,
         regra: RegraPontuacao,
     ) -> None:
-        self.registrar_placar(
-            placar_mandante,
-            placar_visitante,
-            regra,
-        )
-
-    def esta_realizada(self) -> bool:
-        return self._realizada
+        if self._placar is None:
+            raise PartidaInvalidaError(
+                "Não há placar registrado para corrigir."
+            )
+        self.registrar_placar(placar_mandante, placar_visitante, regra)
 
     def __str__(self) -> str:
         data = (
@@ -87,15 +92,10 @@ class Partida:
             else "data não definida"
         )
 
-        if not self._realizada:
-            return (
-                f"{self._mandante.sigla} x "
-                f"{self._visitante.sigla} - {data}"
-            )
+        if self._placar is None:
+            return f"{self._mandante.sigla} x {self._visitante.sigla} - {data}"
 
         return (
-            f"{self._mandante.sigla} "
-            f"{self._placar_mandante} x "
-            f"{self._placar_visitante} "
-            f"{self._visitante.sigla} - {data}"
+            f"{self._mandante.sigla} {self._placar.mandante} x "
+            f"{self._placar.visitante} {self._visitante.sigla} - {data}"
         )
