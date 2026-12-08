@@ -41,12 +41,7 @@ class RegraPontuacao(ABC):
         placar_a: int,
         placar_b: int,
     ) -> None:
-        if isinstance(placar_a, bool) or isinstance(placar_b, bool):
-            raise PlacarInvalidoError(
-                "Os valores do placar devem ser números inteiros."
-            )
-
-        if not isinstance(placar_a, int) or not isinstance(placar_b, int):
+        if type(placar_a) is not int or type(placar_b) is not int:
             raise PlacarInvalidoError(
                 "Os valores do placar devem ser números inteiros."
             )
