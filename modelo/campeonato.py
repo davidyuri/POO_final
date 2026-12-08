@@ -17,9 +17,6 @@ from modelo.excecoes import (
 from modelo.partida import Partida
 from modelo.regras_pontuacao import RegraPontuacao
 
-if TYPE_CHECKING:
-    from modelo.classificacao import RegistroClassificacao
-
 
 class Campeonato:
     """Campeonato de turno único com regra de pontuação injetada."""
@@ -171,11 +168,6 @@ class Campeonato:
             ]
 
         return resultado
-
-    def obter_classificacao(self) -> list[RegistroClassificacao]:
-        from modelo.classificacao import Classificacao
-
-        return Classificacao().obter_ranking(self)
 
     def _verificar_tabela_nao_gerada(self) -> None:
         if self._tabela_gerada:
