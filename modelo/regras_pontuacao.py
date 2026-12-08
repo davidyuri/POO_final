@@ -5,6 +5,15 @@ from modelo.excecoes import PlacarInvalidoError
 
 class RegraPontuacao(ABC):
     """Contrato abstrato para as regras de uma modalidade."""
+    def __init__(self, modalidade:str) -> None:
+        self._modalidade = modalidade
+
+    @property
+    def modalidade(self) -> str:
+        return self._modalidade
+
+    def __str__(self) -> str:
+        return self._modalidade
 
     @abstractmethod
     def validar_placar(self, placar_a: int, placar_b: int) -> None:
@@ -46,6 +55,9 @@ class RegraPontuacao(ABC):
 class PontuacaoFutebol(RegraPontuacao):
     """Pontuação do futebol: vitória 3, empate 1 e derrota 0."""
 
+    def __init__(self) -> None:
+        super().__init__("Futebol")
+
     def validar_placar(self, placar_a: int, placar_b: int) -> None:
         self._validar_valores_basicos(placar_a, placar_b)
 
@@ -72,6 +84,9 @@ class PontuacaoFutebol(RegraPontuacao):
 
 class PontuacaoVolei(RegraPontuacao):
     """Pontuação do vôlei conforme o placar em sets."""
+
+    def __init__(self) -> None:
+        super().__init__("Vôlei")
 
     def validar_placar(self, placar_a: int, placar_b: int) -> None:
         self._validar_valores_basicos(placar_a, placar_b)
