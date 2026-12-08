@@ -1,10 +1,14 @@
 """Cálculo da classificação de um campeonato."""
 
+from typing import TYPE_CHECKING
+from modelo.equipe import Equipe
+
+if TYPE_CHECKING:
+    from modelo.campeonato import Campeonato
+
 from __future__ import annotations
 
 from dataclasses import dataclass
-
-from modelo.equipe import Equipe
 
 
 @dataclass
@@ -93,12 +97,4 @@ class Classificacao:
             ),
         )
 
-    def obter_ranking(
-        self,
-        campeonato: Campeonato,
-    ) -> list[RegistroClassificacao]:
-        return self.calcular(campeonato)
 
-
-# Importação tardia para evitar dependência circular em tempo de execução.
-from modelo.campeonato import Campeonato  # noqa: E402
