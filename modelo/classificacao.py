@@ -42,11 +42,12 @@ class Classificacao:
             if not partida.esta_realizada():
                 continue
 
-            placar_a = partida.placar_mandante
-            placar_b = partida.placar_visitante
+            placar = partida.placar
 
-            if placar_a is None or placar_b is None:
+            if placar is None:
                 continue
+
+            placar_a, placar_b = placar.mandante, placar.visitante
 
             registro_a = registros[partida.mandante]
             registro_b = registros[partida.visitante]
