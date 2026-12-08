@@ -10,6 +10,9 @@ from modelo.excecoes import (
     EquipeDuplicadaError,
     EquipesInsuficientesError,
     TabelaJaGeradaError,
+    DadoInvalidoError,
+    EquipeNaoInscritaError,
+    PartidaInvalidaError
 )
 from modelo.partida import Partida
 from modelo.regras_pontuacao import RegraPontuacao
@@ -29,7 +32,7 @@ class Campeonato:
         nome = nome.strip()
 
         if not nome:
-            raise ValueError("O nome do campeonato não pode ficar vazio.")
+            raise DadoInvalidoError("O nome do campeonato não pode ficar vazio.")
 
         self._nome = nome
         self._regra = regra
@@ -73,7 +76,7 @@ class Campeonato:
         try:
             self._equipes.remove(equipe)
         except ValueError as erro:
-            raise ValueError(
+            raise EquipeNaoInscritaError(
                 "A equipe não está inscrita no campeonato."
             ) from erro
 
@@ -96,7 +99,7 @@ class Campeonato:
             datas_horarios is not None
             and len(datas_horarios) != quantidade_partidas
         ):
-            raise ValueError(
+            raise DadoInvalidoError(
                 "A quantidade de datas deve ser igual à quantidade "
                 f"de partidas: {quantidade_partidas}."
             )
@@ -182,7 +185,7 @@ class Campeonato:
 
     def _verificar_partida(self, partida: Partida) -> None:
         if partida not in self._partidas:
-            raise ValueError(
+            raise PartidaInvalidaError(
                 "A partida não pertence a este campeonato."
             )
 
