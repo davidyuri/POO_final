@@ -1,7 +1,7 @@
 """Entidade que representa uma equipe."""
 
 from __future__ import annotations
-from excecoes import DadoInvalidoError
+from modelo.excecoes import DadoInvalidoError
 
 class Equipe:
     """Representa uma equipe participante de campeonatos."""
