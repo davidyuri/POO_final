@@ -74,8 +74,8 @@ projeto-final/
 ├── requirements.txt         # dependências (PySide6 com versão fixada)
 ├── README.md
 ├── .gitignore
-├── modelo/
-│   ├── __init__.py                  # domínio: NÃO importa PySide6
+├── modelo/                  # domínio: NÃO importa PySide6
+│   ├── __init__.py                 
 │   ├── excecoes.py          # hierarquia de exceções do projeto
 │   ├── equipe.py            # Equipe
 │   ├── regras_pontuacao.py  # RegraPontuacao (abstrata), PontuacaoFutebol, PontuacaoVolei
