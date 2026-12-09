@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 from typing import TYPE_CHECKING
 from modelo.equipe import Equipe
 
@@ -25,6 +26,11 @@ class RegistroClassificacao:
     pontos_pro: int = 0
     pontos_contra: int = 0
 
+def _chave_alfabetica(nome:str) -> str:
+    """Ordena sem considerar acentos nem maiusculas."""
+    decomposto = unicodedata.normalize("NFD", nome)
+    sem_acentos = "".join(c for c in decomposto if not unicodedata.combining(c))
+    return sem_acentos.casefold()
 
 class Classificacao:
     """Calcula a classificação a partir das partidas realizadas."""
@@ -94,7 +100,7 @@ class Classificacao:
                 -registro.pontos,
                 -registro.vitorias,
                 -registro.saldo,
-                registro.equipe.nome.casefold(),
+                _chave_alfabetica(registro.equipe.nome),
             ),
         )
 
