@@ -99,7 +99,14 @@ projeto-final/
 └── docs/
     ├── casos_de_uso.md
     ├── diagrama_de_classes.md
-    └── img/
+    └── img/                 # diagramas e capturas de tela
+        ├── casos_de_uso.png
+        ├── diagrama_de_classes.png
+        ├── hierarquia_de_excecoes.png
+        ├── tela_campeonatos.png
+        ├── tela_classificacao.png
+        ├── tela_equipes.png
+        └── tela_jogos.png
 ```
 
 A dependência vai em um único sentido: `interface` importa `modelo`, e `modelo` nunca importa `interface` nem PySide6.
