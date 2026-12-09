@@ -37,7 +37,7 @@ Tema escolhido: Tema 8 — Campeonato
 3. Instale as dependências:
 
    ```
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
 
 ## Execução
