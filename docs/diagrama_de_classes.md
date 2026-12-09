@@ -132,6 +132,8 @@ Legenda: `*` ao lado do método indica método abstrato; `$` indica método est�
 
 ## Hierarquia de exceções
 
+![Hierarquia de exceções](img/hierarquia_de_excecoes.png)
+
 ```mermaid
 classDiagram
     Exception <|-- CampeonatoError
