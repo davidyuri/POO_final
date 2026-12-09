@@ -140,7 +140,16 @@ A dependência vai em um único sentido: `interface` importa `modelo`, e `modelo
 ## Referências e uso de ferramentas
 
 - PySide6 (Qt for Python): biblioteca de interface gráfica.
-- Ferramentas de IA generativa (Claude, da Anthropic) foram usadas na revisão do modelo, no apoio à construção da interface e na redação da documentação. A equipe revisou o código e responde por ele. *(Ajustar este parágrafo conforme o que realmente foi feito pela equipe.)*
+- Ferramentas de IA generativa (Claude, da Anthropic) foram usadas na revisão do modelo, no apoio à construção da interface e na redação da documentação. 
+
+### Divisão do trabalho
+
+- **David Yuri:** escreveu o modelo-base (`Equipe`, `Partida`,
+  `Campeonato`, `Classificacao`, algumas exceções e as regras de pontuação).
+- **Izaias Rodrigues Dantas:** revisão e correção do modelo-base (exceções de domínio, classe
+  `Placar`, classe `Liga`), interface PySide6 (abas, formulários e alguns tratamentos de
+  erros), dados de exemplo, documentação (README, casos de uso e diagrama de
+  classes), configuração do ambiente e do repositório e testes da aplicação.
 
 ## Limitações conhecidas
 
