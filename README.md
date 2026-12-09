@@ -74,7 +74,8 @@ projeto-final/
 ├── requirements.txt         # dependências (PySide6 com versão fixada)
 ├── README.md
 ├── .gitignore
-├── modelo/                  # domínio: NÃO importa PySide6
+├── modelo/
+│   ├── __init__.py                  # domínio: NÃO importa PySide6
 │   ├── excecoes.py          # hierarquia de exceções do projeto
 │   ├── equipe.py            # Equipe
 │   ├── regras_pontuacao.py  # RegraPontuacao (abstrata), PontuacaoFutebol, PontuacaoVolei
@@ -83,6 +84,7 @@ projeto-final/
 │   ├── classificacao.py     # Classificacao e RegistroClassificacao
 │   └── liga.py              # Liga (equipes e campeonatos)
 ├── interface/               # PySide6: importa o modelo
+│   ├── __init__.py             
 │   ├── janela_principal.py  # janela com as abas
 │   ├── aba_equipes.py       # F1
 │   ├── aba_campeonatos.py   # F2
@@ -92,6 +94,7 @@ projeto-final/
 │   ├── selecao.py           # utilitário de seleção das tabelas
 │   └── estilo.py            # folha de estilo (QSS)
 ├── dados/
+│   ├── __init__.py
 │   └── carga_inicial.py     # dados de exemplo
 └── docs/
     ├── casos_de_uso.md
